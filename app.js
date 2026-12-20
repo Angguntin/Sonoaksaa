@@ -284,7 +284,7 @@ let fbAktif=null;
 function initFlip(){const fb=document.querySelector('.fb:not([data-siap])');if(!fb)return;fb.dataset.siap=1;
  const mob=fb.classList.contains('fb-m'),n=+fb.dataset.n,sh=[...fb.querySelectorAll('.lembar-f')],maks=sh.length,nav=fb.nextElementSibling;
  let pos=Math.max(0,Math.min(mob?hal*2:hal,maks)),sibuk=false;
- const ket=()=>{const h=mob?Math.floor(pos/2):pos;nav.querySelector('.fb-ket').textContent=`${t('Halaman','Page')} ${h+1} ${t('dari','of')} ${n}`+(mob?` · ${pos%2?t('terjemahan','translation'):t('aksara','script')}`:'');
+ const ket=()=>{const h=mob?Math.floor(pos/2):pos;nav.querySelector('.fb-ket').innerHTML=`${t('Halaman','Page')} ${h+1} ${t('dari','of')} ${n}`+(mob?`<br><small>${pos%2?t('terjemahan','translation'):t('aksara','script')}</small>`:'');
   nav.querySelectorAll('[data-a="-1"]').forEach(b=>b.disabled=pos<=0);nav.querySelectorAll('[data-a="1"]').forEach(b=>b.disabled=pos>=maks)};
  const atur=()=>sh.forEach((s,i)=>{const t_=i<pos;s.classList.toggle('turned',t_);s.style.zIndex=t_?100+i:maks-i+1;if(mob)s.style.visibility=t_?'hidden':'visible'});
  fb.classList.add('tanpa-anim');atur();ket();
