@@ -109,8 +109,11 @@ function masukin(){if(!(masuk.kantor||masuk.filologi)){tujuan='';return formMasu
 const kode=d=>'SA-'+String(d.id).slice(-4).padStart(4,'0');
 const terbitan=()=>db.filter(d=>d.status==='terbit');
 const pola=d=>[...(d.jenis||'x')].reduce((a,c)=>a+c.charCodeAt(0),0)%4;
-const sampulIsi=d=>`<div class="label"><h3>${esc(d.judul)}</h3></div>${d.cover?'':`<span class="jawa">${esc((d.aksara||'ꦱꦼꦫꦠ꧀').split('|')[0].slice(0,7))}</span>`}`;
-const sampulBox=d=>`<div class="sampul p${pola(d)}${d.cover?' foto':''}"${d.cover?` style="background-image:url('${d.cover}')"`:''}>${sampulIsi(d)}</div>`;
+/* sampul bawaan: gambar bingkai di folder sampul/, judul ditaruh di kotak tengah [file, kiri%, atas%, lebar%, tinggi%, ukuran huruf] */
+const SMP=[['s1',38.9,40.6,23,28.4,4.8],['s2',34.5,42.5,30.7,26.2,5.6],['s3',36.4,36.7,27.6,26.4,5.4],['s4',36.8,34.5,26.7,31.6,5.4]];
+const tpl=d=>{if(d.cover)return null;let i=typeof db!=='undefined'?db.findIndex(x=>x.id===d.id):-1;if(i<0)i=Math.abs(Math.round(+d.id||0));return SMP[i%SMP.length]};
+const sampulIsi=d=>`<div class="label"><h3>${esc(d.judul)}</h3></div>${d.cover||tpl(d)?'':`<span class="jawa">${esc((d.aksara||'ꦱꦼꦫꦠ꧀').split('|')[0].slice(0,7))}</span>`}`;
+const sampulBox=d=>{const m=tpl(d);if(m)return `<div class="sampul tpl" style="background-image:url('sampul/${m[0]}.jpg');--l:${m[1]}%;--t:${m[2]}%;--w:${m[3]}%;--h:${m[4]}%;--fs:${m[5]}">${sampulIsi(d)}</div>`;return `<div class="sampul p${pola(d)}${d.cover?' foto':''}"${d.cover?` style="background-image:url('${d.cover}')"`:''}>${sampulIsi(d)}</div>`}
 const sampul=d=>`<a class="buah" href="#baca/${d.id}" onclick="hal=0">${sampulBox(d)}<b>${esc(d.judul)}</b><span class="status">${esc(d.jenis)}, ${t('abad','century')} ${esc(d.abad)}</span></a>`;
 let kata_='';
 const BARIS=[['Hana caraka','Ada utusan','There was a messenger'],['Data sawala','Saling berselisih','They quarrelled'],['Padha jayanya','Sama-sama sakti','Both were equally mighty'],['Maga bathanga','Inilah jasadnya','Here are their bodies']];
